@@ -282,6 +282,23 @@ async function req(baseUrl, pathname, opts = {}) {
         body: JSON.stringify({ dataUrl: tinyPngBase64, kind: 'livesign' }),
       })).json();
       assert.ok(sigUp.url.startsWith('api/files/'));
+      // Idempotency: uploading the same bytes again reuses the same stored file (no orphan copies)
+      const sigUp2 = await (await req(base, '/api/upload-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: adminCookie, 'X-CSRF-Token': adminCsrf },
+        body: JSON.stringify({ dataUrl: tinyPngBase64, kind: 'livesign' }),
+      })).json();
+      assert.strictEqual(sigUp2.url, sigUp.url, 'Re-uploading identical bytes must map to the same file');
+      // Idempotency: deleting an already-deleted draft is a no-op, not an error
+      const opJson = async (op, payload) => (await req(base, '/api/op', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: adminCookie, 'X-CSRF-Token': adminCsrf },
+        body: JSON.stringify({ op, payload }),
+      })).json();
+      await opJson('saveLetter', { id: 'idem_del_1', tpl: 'general', subject: 'tmp', body: 'tmp', to: 'tmp' });
+      const del1 = await opJson('deleteLetter', { id: 'idem_del_1' });
+      const del2 = await opJson('deleteLetter', { id: 'idem_del_1' });
+      assert.ok(del1.ok && del2.ok, 'Repeated deleteLetter must succeed both times');
 
       const appRes = await (await req(base, '/api/op', {
         method: 'POST',
