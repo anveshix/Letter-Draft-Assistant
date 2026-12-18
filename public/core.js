@@ -575,7 +575,8 @@
     },
 
     deleteLetter(db, { id }) {
-      const l = findL(db, id);
+      const l = db.letters.find(x => x.id === id);
+      if (!l) return { id }; // already deleted: repeating the call changes nothing (idempotent)
       need(!l.ref, 'Issued letters cannot be deleted; use Cancel so Ref. Nos. have no gaps.');
       db.letters = db.letters.filter(x => x.id !== id);
       return { id };

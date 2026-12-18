@@ -116,6 +116,15 @@ function scheduleRegisterSync(triggerReason) {
   }, 250);
 }
 
+const contentHash = (buf) => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 24);
+
+function writeFileOnce(file, buf) {
+  if (fs.existsSync(file)) return;
+  const tmp = `${file}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, buf, { mode: 0o600 });
+  fs.renameSync(tmp, file); // atomic: a crash never leaves a half-written upload under the final name
+}
+
 function saveDb(triggerReason) {
   const raw = JSON.stringify(db, null, 2);
   const tmp = DB_FILE + '.tmp';
@@ -442,8 +451,9 @@ const server = http.createServer(async (req, res) => {
       if (!sess) return;
       const body = await readBody(req, 7 * 1024 * 1024);
       const { buf, ext } = parseImageDataUrlToValidatedBuffer(body.dataUrl, 4 * 1024 * 1024);
-      const fname = `${String(body.kind || 'img').replace(/[^a-z0-9]/gi, '').slice(0, 12) || 'img'}_${Date.now()}_${crypto.randomBytes(4).toString('hex')}.${ext}`;
-      fs.writeFileSync(path.join(STORAGE_UPLOADS, fname), buf, { mode: 0o600 });
+      // Name derives from the bytes, so re-uploading the same image reuses one file (idempotent, no orphans).
+      const fname = `${String(body.kind || 'img').replace(/[^a-z0-9]/gi, '').slice(0, 12) || 'img'}_${contentHash(buf)}.${ext}`;
+      writeFileOnce(path.join(STORAGE_UPLOADS, fname), buf);
       authMgr.logAudit(sess.user.username, sess.user.role, 'upload_image', fname, ip);
       return sendJson(res, 200, { ok: true, url: `api/files/${fname}` });
     }
@@ -456,8 +466,8 @@ const server = http.createServer(async (req, res) => {
       const { buf, ext } = parseImageDataUrlToValidatedBuffer(body.dataUrl, 7 * 1024 * 1024);
       let attachment = '';
       if (body.saveScan !== false) {
-        const fname = `scan_${Date.now()}_${crypto.randomBytes(4).toString('hex')}.${ext}`;
-        fs.writeFileSync(path.join(STORAGE_UPLOADS, fname), buf, { mode: 0o600 });
+        const fname = `scan_${contentHash(buf)}.${ext}`;
+        writeFileOnce(path.join(STORAGE_UPLOADS, fname), buf);
         attachment = `api/files/${fname}`;
       }
       const extracted = await runOfflineOcrOnBuffer(buf);
