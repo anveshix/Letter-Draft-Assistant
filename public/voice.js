@@ -46,7 +46,7 @@
       else if (spec.t === 'goto') {
         const key = spec.g ? m[0].toLowerCase().replace(/^go to (the )?/, '').trim() : HI_FIELD[m[0].split(/\s+(?:पर\s+)?(?:जाओ|जाइए|जाएं|जाएँ|चलो)/)[0].trim()];
         const id = FIELD[key === 'address' ? 'recipient' : key];
-        if (id) ops.push({ t: 'goto', id });
+        if (id) ops.push({ t: 'goto', id, key: key === 'address' ? 'recipient' : key });
       } else ops.push(Object.assign({}, spec));
     }
     pushText(text.slice(last));
