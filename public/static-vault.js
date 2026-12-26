@@ -55,7 +55,7 @@
   function getStaticDb() {
     const raw = loadJson(LS_DB, null);
     const db = raw ? root.Core.migrate(raw) : root.Core.defaultDb();
-    // On static host, clear unavailable server-only default sign stamp unless uploaded as dataUrl
+    // Clear the old built-in sample stamp path (no longer shipped) unless uploaded as dataUrl
     if (db.settings && Array.isArray(db.settings.signatories)) {
       db.settings.signatories.forEach(s => {
         if (s.stamp === 'api/files/sign.png') s.stamp = '';

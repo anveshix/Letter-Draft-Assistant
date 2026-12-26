@@ -347,7 +347,7 @@
         F('order_ref', 'Transfer / Deputation Order No. & Date (आदेश पत्रांक एवं दिनांक)', { ph: 'Memo No. 1290 dated 15/11/2026' }),
         F('relieve_date', 'Effective Date (प्रभावी तिथि)', { t: 'date' }),
         F('slot', 'Forenoon / Afternoon (पूर्वाह्न / अपराह्न)', { def: 'Afternoon (अपराह्न)' }),
-        F('target_office', 'Destination School / Office (नव पदस्थापित विद्यालय / कार्यालय)', { ph: 'DEO Office, Dumka' }),
+        F('target_office', 'Destination School / Office (नव पदस्थापित विद्यालय / कार्यालय)', { ph: 'DEO Office, District' }),
       ],
       en: {
         subject: '{{action_type}} in respect of {{staff_name}}, {{designation}}',
@@ -482,7 +482,7 @@
         F('role', 'Invited As (गरिमामयी भूमिका, यदि हो)', { opt: true, ph: 'Chief Guest / मुख्य अतिथि' }),
         F('date', 'Event Date (आयोजन तिथि)', { t: 'date' }),
         F('time', 'Time (समय)', { def: '10:00 AM' }),
-        F('venue', 'Venue (आयोजन स्थल)', { def: 'School Auditorium, CM School of Excellence Girls, Dumka' }),
+        F('venue', 'Venue (आयोजन स्थल)', { def: 'School Auditorium' }),
       ],
       en: {
         subject: 'Cordial Invitation for {{event}} on {{date}}',
