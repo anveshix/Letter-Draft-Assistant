@@ -354,7 +354,7 @@ const server = http.createServer(async (req, res) => {
         authenticated: !!session,
         user: session ? session.user : null,
         csrfToken: session ? session.csrfToken : null,
-        schoolName: (db.settings && db.settings.school && db.settings.school.en) || "CM School of Excellence Girls' Dumka",
+        schoolName: (db.settings && db.settings.school && db.settings.school.en) || 'Letter Draft Assistant',
       });
     }
 

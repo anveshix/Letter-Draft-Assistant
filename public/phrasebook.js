@@ -158,12 +158,12 @@
       label: '6. Copy Forwarded / CC (प्रतिलिपि प्रेषण)',
       items: [
         {
-          en: '1. The District Education Officer (DEO), Dumka — for kind information.\n2. Guard File / Office Copy.',
-          hi: '1. जिला शिक्षा पदाधिकारी, दुमका को सादर सूचनार्थ प्रेषित।\n2. रक्षी संचिका (Guard File) / कार्यालय प्रति।',
+          en: '1. The District Education Officer (DEO) — for kind information.\n2. Guard File / Office Copy.',
+          hi: '1. जिला शिक्षा पदाधिकारी को सादर सूचनार्थ प्रेषित।\n2. रक्षी संचिका (Guard File) / कार्यालय प्रति।',
         },
         {
-          en: '1. Deputy Commissioner, Dumka — for favour of kind information.\n2. District Education Officer, Dumka.\n3. Office Guard File.',
-          hi: '1. उपायुक्त, दुमका की सेवा में सादर सूचनार्थ समर्पित।\n2. जिला शिक्षा पदाधिकारी, दुमका को सूचनार्थ।\n3. कार्यालय रक्षी संचिका।',
+          en: '1. Deputy Commissioner — for favour of kind information.\n2. District Education Officer.\n3. Office Guard File.',
+          hi: '1. उपायुक्त की सेवा में सादर सूचनार्थ समर्पित।\n2. जिला शिक्षा पदाधिकारी को सूचनार्थ।\n3. कार्यालय रक्षी संचिका।',
         },
         {
           en: '1. Notice Board / All Class Teachers.\n2. Examination Department / Guard File.',

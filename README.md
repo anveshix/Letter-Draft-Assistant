@@ -2,7 +2,7 @@
 
 **Secure Bilingual (Hindi + English) Official Letter, Bulk Certificate Mail-Merge, Tamper-Proof QR Verification, Live Signature Approval, Offline Paper Scan OCR & Searchable Excel / Google Sheets Operating System.**
 
-Built for **CM School of Excellence Girls' Dumka** (`+2 Govt. Girls' High School, Dumka`) and adaptable in 60 seconds to any school, college, or government office from **any Windows Laptop, PC, Office LAN, or Cloud Host**.
+Built for an Indian government school and adaptable in 60 seconds to any school, college, or government office from **any Windows Laptop, PC, Office LAN, or Cloud Host**.
 
 ---
 
@@ -26,7 +26,7 @@ Powered by battle-tested, high-star open-source GitHub libraries (`0` npm vulner
 - **Mandatory Authentication Gate** (`crypto.scrypt` 64-byte salted hashes + `HttpOnly; SameSite=Lax` sessions + `X-CSRF-Token` validation).
 - **Role-Based Access Control (RBAC)**: `admin` (Principal — Approve, Live Sign, Cancel, Settings, Users) vs `staff` (Clerk — Draft, Directory, OCR Scan, Submit for Approval).
 - **Tamper-Proof HMAC-SHA256 QR Codes**: Secret key stored at `data/verify-secret.key` (`0o600`), verified with `crypto.timingSafeEqual`.
-- **Protected Private Stamps & Scans**: Stored outside `public/` in `storage/defaults/` and `data/uploads/`, served only via authenticated `/api/files/*`.
+- **Protected Private Stamps & Scans**: Uploaded signatures, letterheads and scans are stored outside `public/` in `storage/uploads/`, served only via authenticated `/api/files/*`. No real signature or letterhead ships with the code: each school uploads its own in Settings.
 - **Strict CSP (`script-src 'self'`) & Zero Runtime CDNs**: `Fuse.js`, `SignaturePad`, `Karma`/`Mukta` fonts, and Hindi+English Tesseract traineddata are all bundled locally.
 
 ---

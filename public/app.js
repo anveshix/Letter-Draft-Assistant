@@ -828,7 +828,7 @@
               <input id="eEncl" value="${esc(ed.encl || '')}" placeholder="e.g. 1. Utilization Statement (2 pages)">
             </label>
             <label>Copy Forwarded To (CC) / प्रतिलिपि
-              <textarea id="eCc" rows="2" placeholder="1. DEO, Dumka for kind information.">${esc(ed.cc || '')}</textarea>
+              <textarea id="eCc" rows="2" placeholder="1. DEO, District for kind information.">${esc(ed.cc || '')}</textarea>
             </label>
             <label>Register Remarks / Internal Note (पंजी टिप्पणी)
               <input id="eRem" value="${esc(ed.remarks || '')}" placeholder="Internal office note (saved in Excel register, not printed)">
@@ -1701,8 +1701,8 @@
         <label>Major Head (मुख्य शीर्ष) *<select id="fHead">${headOptionsHtml(x.majorHead || 'ADM')}</select></label>
         <label>Sub-Head / File No.<input id="fSub" value="${esc(x.subHead || '')}"></label>
       </div>
-      <label>Received From (प्रेषक कार्यालय / नाम) *<input id="fFrom" value="${esc(x.from)}" placeholder="e.g. District Education Officer, Dumka"></label>
-      <label>Sender's Memo / Letter No. &amp; Date<input id="fSref" value="${esc(x.senderRef)}" placeholder="e.g. Memo 412/Dumka dt. 14/11/2026"></label>
+      <label>Received From (प्रेषक कार्यालय / नाम) *<input id="fFrom" value="${esc(x.from)}" placeholder="e.g. District Education Officer, District"></label>
+      <label>Sender's Memo / Letter No. &amp; Date<input id="fSref" value="${esc(x.senderRef)}" placeholder="e.g. Memo 412/DEO dt. 14/11/2026"></label>
       <label>Subject (विषय) *<textarea id="fSubj" rows="2">${esc(x.subject)}</textarea></label>
       <label class="chk" style="margin:8px 0"><input type="checkbox" id="fNeed" ${x.needsReply ? 'checked' : ''}> Action / Reply Required (track SLA countdown)</label>
 
@@ -2011,6 +2011,13 @@
           <label class="chk"><input type="checkbox" id="sDefQr" ${S.defaultShowQr !== false ? 'checked' : ''}> Enable Tamper-Proof QR Code by default</label>
           <label class="chk"><input type="checkbox" id="sPrep" ${S.preprinted ? 'checked' : ''}> Pre-printed Letterhead Paper</label>
         </div>
+        <div class="row g" style="margin-top:6px;align-items:center">
+          <label>School Letterhead Image (विद्यालय का लेटरहेड) — PNG/JPG, about 1100 × 230 px
+            <input type="file" id="sLhFile" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <div>${S.letterhead ? `<img id="sLhPrev" src="${esc(S.letterhead)}" alt="Current letterhead" style="max-width:100%;max-height:70px;border:1px solid #cbd5e0;background:#fff;padding:2px">` : '<span class="mut">No letterhead set</span>'}
+            ${S.letterhead && S.letterhead !== 'assets/letterhead.png' ? `<button class="sm" id="sLhReset" type="button">Use blank sample</button>` : ''}</div>
+        </div>
       </div>
 
       <div class="card">
@@ -2103,6 +2110,20 @@
       });
     };
     drawSigs();
+
+    if ($('#sLhFile')) $('#sLhFile').onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      const dataUrl = await fileToDataUrl(f);
+      const up = await api('/api/upload-image', { dataUrl, kind: 'letterhead' });
+      S.letterhead = up.url;
+      if ($('#sLhPrev')) $('#sLhPrev').src = up.url;
+      toast('Letterhead saved to protected server storage. Click Save All Settings.');
+    };
+    if ($('#sLhReset')) $('#sLhReset').onclick = () => {
+      S.letterhead = 'assets/letterhead.png';
+      if ($('#sLhPrev')) $('#sLhPrev').src = S.letterhead;
+      toast('Blank sample letterhead selected. Click Save All Settings.');
+    };
 
     if ($('#sigAdd')) $('#sigAdd').onclick = () => {
       S.signatories.push({ id: Core.uid(), name: '', nameHi: '', designation: '', designationHi: '', org: S.school.en, orgHi: S.school.hi, stamp: '' });

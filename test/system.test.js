@@ -255,7 +255,7 @@ async function req(baseUrl, pathname, opts = {}) {
       await req(base, '/api/op', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Cookie: staffCookie, 'X-CSRF-Token': staffCsrf },
-        body: JSON.stringify({ op: 'saveLetter', payload: { id: 'appr_1', tpl: 'req', lang: 'en', layout: 'letter', majorHead: 'ADM', date: '2026-11-20', to: 'DEO Dumka', subject: 'Grant Request', body: 'Submitted.' } }),
+        body: JSON.stringify({ op: 'saveLetter', payload: { id: 'appr_1', tpl: 'req', lang: 'en', layout: 'letter', majorHead: 'ADM', date: '2026-11-20', to: 'DEO Office', subject: 'Grant Request', body: 'Submitted.' } }),
       });
 
       // Clerk blocked from direct issueLetter when policy ON
@@ -321,7 +321,7 @@ async function req(baseUrl, pathname, opts = {}) {
       assert.strictEqual(ocrRes.status, 200);
       const ocrData = await ocrRes.json();
       assert.ok(ocrData.attachment.startsWith('api/files/scan_'));
-      assert.ok(ocrData.rawText.toUpperCase().includes('EXCELLENCE'), 'Offline OCR must recognize letterhead text');
+      assert.ok(ocrData.rawText.toUpperCase().includes('SCHOOL'), 'Offline OCR must recognize letterhead text');
 
       // Test SLA overdue helper
       const overdueMeta = Core.inwardDeadlineMeta({ status: 'pending', dueDate: '2026-11-10' }, '2026-11-20');
